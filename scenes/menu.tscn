@@ -10,15 +10,8 @@ texture = ExtResource("1_yqeox")
 resource_name = "menu navigation"
 script/source = "extends VBoxContainer
 @onready var option1 := $Start
-@onready var option2 := $Exit
-@onready var selected_choice = 0
-@onready var options = [option1,option2]
 func _ready()->void:
 	option1.grab_focus()
-func _process(_detla:float)->void:
-	if Input.is_action_just_pressed(\"ui_up\") or Input.is_action_just_pressed(\"ui_down\"):
-		selected_choice = 1-selected_choice
-		options[selected_choice].grab_focus()
 	
 "
 
@@ -78,25 +71,6 @@ func _on_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://scenes/game.tscn\")
 "
 
-[sub_resource type="GDScript" id="GDScript_0hvcy"]
-resource_name = "game exit"
-script/source = "extends Button
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_pressed() -> void:
-	get_tree().quit()
-"
-
 [node name="MainMenu" type="Control" unique_id=872238383]
 layout_mode = 3
 anchor_left = -0.010000001
@@ -144,21 +118,4 @@ autowrap_mode = 3
 icon_alignment = 1
 script = SubResource("GDScript_nfrx5")
 
-[node name="Exit" type="Button" parent="Buttons" unique_id=1812655983]
-layout_mode = 2
-size_flags_horizontal = 5
-size_flags_vertical = 5
-theme_override_colors/font_color = Color(1, 0.9843137, 0.9019608, 1)
-theme_override_fonts/font = ExtResource("2_vjb58")
-theme_override_font_sizes/font_size = 72
-theme_override_styles/normal = SubResource("StyleBoxFlat_l2nlq")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_vjb58")
-theme_override_styles/hover = SubResource("StyleBoxFlat_con2f")
-theme_override_styles/focus = SubResource("StyleBoxFlat_mhnvy")
-text = "  Exit"
-autowrap_mode = 3
-icon_alignment = 1
-script = SubResource("GDScript_0hvcy")
-
 [connection signal="pressed" from="Buttons/Start" to="Buttons/Start" method="_on_pressed"]
-[connection signal="pressed" from="Buttons/Exit" to="Buttons/Exit" method="_on_pressed"]

@@ -11,7 +11,7 @@ func _ready()->void:
 	body_exited.connect(_on_body_exited)
 	danger_audio.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 func _process(_delta:float)->void:
-	if (Input.is_action_just_pressed("interact") and interactable):
+	if (Input.is_action_just_pressed("interact") and interactable and not get_tree().paused):
 		interact()
 func _on_body_entered(_area)->void:
 	interactable=true
@@ -54,8 +54,8 @@ func interact()->void:
 		"wall":
 			dialogue.show_dialogue(["Some of your interests framed on a wall...\nNothing Happens..."])
 func advance_night()->void:
+	interactable=false
 	await canvasLayer.fade_in_out()
-
 func pc_choice(text,choices,choice1Result,choice2Result)->void:
 	await dialogue.show_dialogue(text)
 	var choice = await dialogue.interact(choices)

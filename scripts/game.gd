@@ -7,6 +7,8 @@ extends Node2D
 func _process(_delta:float)->void:
 	if not dialogue:
 		return
+	if get_tree().paused==true:
+		return;
 	if night==4:
 		await dialogue.show_dialogue(["Project Due Reached..."])
 		if worked_night==3:
